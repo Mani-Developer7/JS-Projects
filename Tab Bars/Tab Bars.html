@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <title>Tab Bars</title>
+</head>
+<style>
+  * {
+  box-sizing: inherit;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background-color: #ff8c00;
+  box-sizing: border-box;
+}
+
+.menu {
+  position: relative;
+  width: 30em;
+  height: 70px;
+  display: flex;
+  font-size: 1.5em;
+  padding: 0 2.85em;
+  align-items: center;
+  justify-content: center;
+  background-color: #1d1d27;
+}
+
+input{
+  visibility: hidden;
+}
+
+#bar:checked ~ #item1 {
+  background-color:  #ff8c00;
+  transform: translateY(-25px) scale(1);
+}
+
+#home:checked ~ .menu__border{
+  transform: translateX(117px);
+}
+
+#home:checked ~ #item2{
+  background-color:  #f54888;
+  transform: translateY(-25px) scale(1);
+}
+
+#camera:checked ~ .menu__border{
+  transform: translateX(234px);
+}
+
+#camera:checked ~ #item3{
+  background-color:  #4343f5;
+  transform: translateY(-25px) scale(1);
+}
+
+#image:checked ~ .menu__border{
+  transform: translateX(350px); 
+}
+#image:checked ~ #item4{
+  background-color:  #e0b115;
+  transform: translateY(-25px) scale(1);
+}
+
+#user:checked ~ .menu__border{
+  transform: translateX(468px);
+}
+#user:checked ~ #item5{
+  background-color:  #65ddb7;
+  transform: translateY(-25px) scale(1);
+}
+
+label{
+  all: unset;
+  flex-grow: 1;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 1em 0.9em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: .5s ease-out;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.menu__border {
+  position: absolute;
+  left: 15px;
+  bottom: 4%;
+  width: 10em;
+  height: 10em;
+  background-color: #1d1d27;
+  clip-path: ellipse(27% 29% at 50% 81%);
+  transition: all .7s ease-in-out;
+}
+
+</style>
+<body>
+  
+ 
+  <menu class="menu">
+
+      <input type="radio" checked id="bar" name="fav_language" >
+      <label for="bar" class="menu__item" id="item1">
+        <i class="fa-solid fa-bars-staggered"></i></label>
+
+    <input type="radio" id="home" name="fav_language" >
+      <label for="home" class="menu__item" id="item2">
+        <i class="fa-solid fa-house-user"></i></label>
+
+
+        <input type="radio" id="camera" name="fav_language" >
+        <label for="camera" class="menu__item" id="item3">
+          <i class="fa-solid fa-camera"></i></label>
+  
+          <input type="radio" id="image" name="fav_language" >
+          <label for="image" class="menu__item" id="item4">
+            <i class="fa-solid fa-image"></i></label>
+    
+            <input type="radio" id="user" name="fav_language" >
+            <label for="user" class="menu__item" id="item5">
+              <i class="fa-solid fa-user"></i></label>
+      
+
+    <div class="menu__border"></div>
+  </menu>
+<!--   
+  <script>
+"use strict"; 
+
+const body = document.body;
+const bgColorsBody = ["#ffb457", "#ff96bd", "#9999fb", "#ffe797", "#cffff1"];
+const menu = body.querySelector(".menu");
+const menuItems = menu.querySelectorAll(".menu__item");
+const menuBorder = menu.querySelector(".menu__border");
+let activeItem = menu.querySelector(".active");
+
+function clickItem(item, index) {
+
+    menu.style.removeProperty("--timeOut");
+    
+    if (activeItem == item) return;
+    
+    if (activeItem) {
+        activeItem.classList.remove("active");
+    }
+
+    
+    item.classList.add("active");
+    body.style.backgroundColor = bgColorsBody[index];
+    activeItem = item;
+    offsetMenuBorder(activeItem, menuBorder);
+    
+    
+}
+
+function offsetMenuBorder(element, menuBorder) {
+
+    const offsetActiveItem = element.getBoundingClientRect();
+    const left = Math.floor(offsetActiveItem.left - menu.offsetLeft - (menuBorder.offsetWidth  - offsetActiveItem.width) / 2) +  "px";
+    menuBorder.style.transform = `translate3d(${left}, 0 , 0)`;
+
+}
+
+offsetMenuBorder(activeItem, menuBorder);
+
+menuItems.forEach((item, index) => {
+
+    item.addEventListener("click", () => clickItem(item, index));
+    
+})
+
+window.addEventListener("resize", () => {
+    offsetMenuBorder(activeItem, menuBorder);
+    menu.style.setProperty("--timeOut", "none");
+});
+  </script> -->
+</body>
+</html>

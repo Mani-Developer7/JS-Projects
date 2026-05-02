@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Loader</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<style>
+	.main{
+	position: absolute;
+	top: 45%;
+	left: 45%;
+	width: 200px;
+	height: 40px;
+	margin: -20px 0 0 -71px;
+	background: #fff;
+	filter: contrast(20);
+}
+.main .dot{
+	position: absolute;
+	margin: 15px;
+	width: 16px;
+	height: 16px;
+	background: #000;
+	border-radius: 50%;
+	filter: blur(4px);
+	transform: translateX(0);
+	animation: dot 3s infinite;
+}
+.main .dots{
+	margin: 15px 0 0 31px;
+	transform: translateX(0);
+	animation: dots 3s infinite;
+}
+.main .dots span{
+	display: block;
+	float: left;
+	width: 16px;
+	height: 16px;
+	margin-left: 16px;
+	filter: blur(4px);
+	background: #000;
+	border-radius: 50%;
+}
+@keyframes dot{
+	50%{
+		transform: translateX(160px);
+	}
+}
+@keyframes dots{
+	50%{
+		transform: translateX(-30px);
+	}
+}
+</style>
+<body>
+	<div class="main">
+		<span class="dot"></span>
+		<div class="dots">
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+		</div>
+	</div>
+</body>
+</html>

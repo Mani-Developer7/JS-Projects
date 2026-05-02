@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Image change on click</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+</head>
+
+<style>
+    body{
+	margin: 0;
+	padding: 0;
+	justify-content: center;
+	align-content: center;
+	display: flex;
+}
+.button-container{
+	position: absolute;
+	bottom: 25%;
+}
+button{
+	width: 5em;
+	height: 2em;
+	outline: none;
+	border: 1px solid #000;
+	cursor: pointer;
+	transition: .2s;
+}
+button:hover{
+	box-shadow: 0 5px 8px rgba(0,0,0,0.4);
+}
+button:focus{
+	transform: translateY(-8px);
+}
+.white-button{
+	background-color: #fff;
+}
+.pink-button{
+	background-color: pink;
+	margin: 10px;
+}
+.black-button{
+	background-color: #000;
+}
+</style>
+<body>
+
+<img id="change-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbxNzTq0uprnF_wWNeP9pUl6WTeR4d0Vm5eFI4mdv4hcxI3Jecf6UxEGpEJbekF4MKmSw&usqp=CAU" alt="BiCycleImage" />
+
+<div class="button-container">
+
+<button class="white-button"></button>
+<button class="pink-button"></button>
+<button class="black-button"></button>
+
+</div>
+
+
+
+
+<!-- <script type="text/javascript">
+	$(document).ready(function($){
+
+$('.white-button').on({
+	'click': function(){
+         $('#change-image').attr('src','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbxNzTq0uprnF_wWNeP9pUl6WTeR4d0Vm5eFI4mdv4hcxI3Jecf6UxEGpEJbekF4MKmSw&usqp=CAU');
+	}
+ });
+ 
+$('.pink-button').on({
+     'click': function(){
+         $('#change-image').attr('src','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjtAsXbnLaO80l8MrOFMMKiuXV6FxLhYoylbGwLNP8ilAjuaSqZ0RQIpftpJZO4385FlM&usqp=CAU');
+     }
+ });
+ 
+$('.black-button').on({
+     'click': function(){
+         $('#change-image').attr('src','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmKmlIMWtuKCNKrcL61hoetshZazzCvGQzcfx4hFjmfC9oBPTNIgWIiRz-KwQgPqdZRMY&usqp=CAU');
+     }
+ });
+});
+
+</script> -->
+
+<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function() {
+        // Get the image element
+        const changeImage = document.getElementById('change-image');
+
+        // Get the buttons
+        const whiteButton = document.querySelector('.white-button');
+        const pinkButton = document.querySelector('.pink-button');
+        const blackButton = document.querySelector('.black-button');
+
+        // Add event listeners to the buttons
+        whiteButton.addEventListener('click', function() {
+            changeImage.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbxNzTq0uprnF_wWNeP9pUl6WTeR4d0Vm5eFI4mdv4hcxI3Jecf6UxEGpEJbekF4MKmSw&usqp=CAU';
+        });
+
+        pinkButton.addEventListener('click', function() {
+            changeImage.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjtAsXbnLaO80l8MrOFMMKiuXV6FxLhYoylbGwLNP8ilAjuaSqZ0RQIpftpJZO4385FlM&usqp=CAU';
+        });
+
+        blackButton.addEventListener('click', function() {
+            changeImage.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmKmlIMWtuKCNKrcL61hoetshZazzCvGQzcfx4hFjmfC9oBPTNIgWIiRz-KwQgPqdZRMY&usqp=CAU';
+        });
+    });
+</script>
+</body>
+</html>
